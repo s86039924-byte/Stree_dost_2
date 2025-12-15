@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stress Dost — Demo</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <h1>Stress Dost</h1>
+        <p class="sub">Minimal demo (Flask + Socket.IO)</p>
+      </div>
+      <div class="status">
+        <span id="wsStatus" class="pill">WS: connecting…</span>
+        <span id="sessionStatus" class="pill muted">session: none</span>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>1) Start Session</h2>
+        <label class="label">Why do you feel stressed? (free text)</label>
+        <textarea id="initialText" rows="5" placeholder="Type everything..."></textarea>
+        <div class="row">
+          <button id="btnStart" class="btn">Start</button>
+          <button id="btnJoin" class="btn secondary" disabled>Join WS Room</button>
+        </div>
+
+        <div class="kv">
+          <div class="k">session_id</div>
+          <div class="v mono" id="sessionId">—</div>
+        </div>
+
+        <div class="kv">
+          <div class="k">active_domains</div>
+          <div class="v mono" id="activeDomains">—</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2) Q/A Loop</h2>
+
+        <div class="qa">
+          <div class="meta mono" id="qMeta">domain: — | slot: —</div>
+          <div class="question" id="questionText">Click “Next Question” to begin.</div>
+
+          <label class="label">Your answer</label>
+          <input id="answerInput" placeholder="Type answer…" />
+
+          <div class="row">
+            <button id="btnNextQ" class="btn" disabled>Next Question</button>
+            <button id="btnAnswer" class="btn secondary" disabled>Submit Answer</button>
+          </div>
+
+          <div class="hint" id="hintBox"></div>
+        </div>
+
+        <hr />
+
+        <div class="row">
+          <button id="btnStartSim" class="btn danger" disabled>Start Simulation</button>
+          <button id="btnReset" class="btn ghost">Reset</button>
+        </div>
+
+        <div class="log">
+          <div class="logTitle">Debug log</div>
+          <pre id="logBox"></pre>
+        </div>
+      </section>
+    </main>
+
+    <section class="card panel">
+      <h3>Popups Console</h3>
+      <div id="popupConsole" class="console"></div>
+    </section>
+  </div>
+
+  <div id="popupOverlay" class="popup-overlay"></div>
+
+  <!-- Socket.IO client served by Flask-SocketIO -->
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
